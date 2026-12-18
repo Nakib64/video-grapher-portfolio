@@ -88,7 +88,13 @@ function WorkCard({ clip }: { clip: ReelClip }) {
       <div className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between gap-4">
           <h3 className="font-display font-semibold text-[24px] leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
-            {clip.title}
+            <button
+              type="button"
+              onClick={handleOpenScreeningRoom}
+              className="text-left hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer"
+            >
+              {clip.title}
+            </button>
           </h3>
           <span className="font-mono text-[14px] text-[var(--accent)] tabular-tc shrink-0">
             {clip.runtime}

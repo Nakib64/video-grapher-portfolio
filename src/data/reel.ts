@@ -97,6 +97,10 @@ export const REEL_CLIPS: ReelClip[] = [
     cutSummary:
       "Cut from wet bridge dusk rushes to build momentum purely through wheel cadence and traffic sodium flares.",
     deliverables: "60s director cut, 30s broadcast, 15s vertical cutdowns",
+    video: {
+      provider: "mp4",
+      mp4Url: "/videos/crossing.webm",
+    },
   },
   {
     id: "low-light",
@@ -120,6 +124,10 @@ export const REEL_CLIPS: ReelClip[] = [
     cutSummary:
       "Built exclusively from handheld quiet moments between songs in an empty Peckham pub.",
     deliverables: "3m 48s music video, 4K ProRes master, Spotify canvas",
+    video: {
+      provider: "mp4",
+      mp4Url: "/videos/low-light.webm",
+    },
   },
   {
     id: "wraps",
@@ -144,6 +152,10 @@ export const REEL_CLIPS: ReelClip[] = [
     cutSummary:
       "Tight percussive assembly tracking white cotton tape tension against strip lit changing room silence.",
     deliverables: "45s hero spot, 15s sound design cut",
+    video: {
+      provider: "mp4",
+      mp4Url: "/videos/wraps.webm",
+    },
   },
   {
     id: "margate-in-march",
@@ -168,6 +180,10 @@ export const REEL_CLIPS: ReelClip[] = [
     cutSummary:
       "Unforced conversation and winter coastal air cut with long breathing pauses across seafront benches.",
     deliverables: "11m 20s festival DCP, broadcast stereo mix",
+    video: {
+      provider: "mp4",
+      mp4Url: "/videos/margate-in-march.webm",
+    },
   },
   {
     id: "moor-road",
@@ -191,6 +207,10 @@ export const REEL_CLIPS: ReelClip[] = [
     cutSummary:
       "Night moorland fog cut on engine breath and headlamp beams before revealing the silhouette.",
     deliverables: "30s TVC, 15s cinema pre roll",
+    video: {
+      provider: "mp4",
+      mp4Url: "/videos/moor-road.webm",
+    },
   },
   {
     id: "concrete-pink",
@@ -215,6 +235,10 @@ export const REEL_CLIPS: ReelClip[] = [
     cutSummary:
       "Urethane wheels on brutalist rooftop concrete cut cleanly to dusk light shifts without speed ramps.",
     deliverables: "75s brand film, 60s skate edit",
+    video: {
+      provider: "mp4",
+      mp4Url: "/videos/concrete-pink.webm",
+    },
   },
 ];
 

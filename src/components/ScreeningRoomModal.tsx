@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { REEL_CLIPS, type ReelClip } from "@/data/reel";
 import { BracketAction } from "./BracketAction";
 
@@ -17,6 +17,7 @@ export function ScreeningRoomModal({
   onSelectClip,
 }: ScreeningRoomModalProps) {
   const [frameIdx, setFrameIdx] = useState<0 | 1>(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const currentIdx = clip
     ? REEL_CLIPS.findIndex((c) => c.id === clip.id)
@@ -49,6 +50,20 @@ export function ScreeningRoomModal({
       window.dispatchEvent(new Event("rafe:lenis-resume"));
     };
   }, [clip, currentIdx, onClose, onSelectClip]);
+
+  // Ensure direct HTML5 video playback starts immediately whenever a clip opens
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || !clip?.video?.mp4Url) return;
+    vid.currentTime = 0;
+    const playPromise = vid.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        vid.muted = true;
+        vid.play().catch(() => {});
+      });
+    }
+  }, [clip]);
 
   if (!clip) return null;
 
@@ -101,6 +116,7 @@ export function ScreeningRoomModal({
           <div className="relative aspect-video w-full bg-[#000000] border border-[var(--line)] overflow-hidden">
             {hasVimeo ? (
               <iframe
+                key={clip.id}
                 src={`https://player.vimeo.com/video/${clip.video!.vimeoId}?autoplay=1&title=0&byline=0&portrait=0&dnt=1&color=F0B54A`}
                 title={`${clip.title} video`}
                 allow="autoplay; fullscreen; picture-in-picture"
@@ -109,6 +125,7 @@ export function ScreeningRoomModal({
               />
             ) : hasYoutube ? (
               <iframe
+                key={clip.id}
                 src={`https://www.youtube-nocookie.com/embed/${clip.video!.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
                 title={`${clip.title} video`}
                 allow="autoplay; fullscreen; picture-in-picture"
@@ -117,25 +134,26 @@ export function ScreeningRoomModal({
               />
             ) : hasMp4 ? (
               <video
+                ref={videoRef}
+                key={clip.id}
                 src={clip.video!.mp4Url}
                 poster={clip.stillPrimary}
                 controls
                 autoPlay
                 playsInline
+                loop
                 className="absolute inset-0 h-full w-full object-contain bg-[#000000]"
               />
             ) : (
-              <>
-                <Image
-                  src={frameIdx === 0 ? clip.stillPrimary : clip.stillSecondary}
-                  alt={frameIdx === 0 ? clip.altPrimary : clip.altSecondary}
-                  fill
-                  unoptimized
-                  loading="eager"
-                  sizes="(max-width: 768px) 100vw, 1320px"
-                  className="object-cover rounded-none"
-                />
-              </>
+              <Image
+                src={frameIdx === 0 ? clip.stillPrimary : clip.stillSecondary}
+                alt={frameIdx === 0 ? clip.altPrimary : clip.altSecondary}
+                fill
+                unoptimized
+                loading="eager"
+                sizes="(max-width: 768px) 100vw, 1320px"
+                className="object-cover rounded-none"
+              />
             )}
           </div>
 
